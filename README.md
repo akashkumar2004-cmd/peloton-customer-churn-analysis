@@ -1,70 +1,150 @@
-# Customer Churn Analysis – Peloton Fitness
+# Peloton Customer Churn Analysis
 
 ## Project Overview
 
-This project analyses customer churn for a subscription-based fitness platform using customer subscription information and monthly workout activity.
+This project analyzes customer subscription, cancellation, and workout activity data from a Peloton-related dataset to identify key patterns associated with customer churn.
 
-The objective is to identify patterns associated with customer cancellations, understand engagement behaviour, and recommend data-driven strategies to improve customer retention.
+The objective is to understand why customers discontinue their subscriptions, identify customer segments with higher churn risk, and develop data-driven recommendations that could help improve customer retention.
 
-## Business Objectives
+The analysis was performed using Python, SQL-oriented data analysis techniques, Excel, and Power BI, with an interactive dashboard developed to communicate the findings.
 
-- Calculate overall and monthly customer churn.
-- Analyse churn across subscription types, plan tiers, acquisition channels, devices, and age groups.
-- Investigate the relationship between workout engagement and customer cancellations.
-- Identify customer tenure and annual renewal patterns associated with churn.
-- Analyse cancellation reasons and customer support interactions.
-- Recommend strategies to improve customer retention.
+## Business Problem
 
-## Dataset Information
+Customer retention is an important factor in subscription-based businesses. Understanding why customers cancel their subscriptions can help businesses identify potential problems and improve customer engagement.
 
-The project uses two datasets:
+This project focuses on the following business questions:
 
-| Dataset | Description |
-|---|---|
-| Subscriptions | 4,200 customer records containing subscription details, demographics, acquisition channels, and cancellation information. |
-| Usage | 30,525 cleaned customer-month records containing workout activity, active minutes, classes booked, and support tickets. |
+- What is the overall customer churn rate?
+- How does churn differ between monthly and annual subscriptions?
+- Which acquisition channels are associated with higher churn?
+- At what subscription tenure do customers tend to cancel?
+- Is workout frequency associated with future customer churn?
+- What are the most commonly recorded cancellation reasons?
+- What actions could help improve customer retention?
 
-## Tools and Technologies
+## Tools & Technologies
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Jupyter Notebook
-- Git and GitHub
+- **Python:** Data cleaning, preprocessing, and exploratory data analysis.
+- **Pandas & NumPy:** Data manipulation and analysis.
+- **Matplotlib & Seaborn:** Data visualization.
+- **Power BI:** Interactive dashboard development.
+- **Microsoft Excel:** Data inspection and analysis.
+- **Jupyter Notebook:** Exploratory data analysis and documentation.
+- **Git & GitHub:** Version control and project management.
+
+## Dataset
+
+The project uses two primary datasets:
+
+- `subscriptions.csv` – Customer subscription information, plan details, acquisition channels, and cancellation information.
+- `usage.csv` – Customer workout activity and monthly engagement information.
+
+The datasets were cleaned, processed, and combined to support customer-level and monthly churn analysis.
+
+*Note: This is a portfolio analysis using the supplied project dataset. The findings should not be interpreted as verified internal Peloton business results.*
 
 ## Project Workflow
 
-1. Data loading and inspection
-2. Data cleaning and preprocessing
-3. Exploratory data analysis
-4. Customer churn and tenure analysis
-5. Engagement and support analysis
-6. Cancellation reason analysis
-7. Identification of churn-risk patterns
-8. Business recommendations
+1. **Data Understanding:** Inspected the datasets, columns, data types, and missing values.
+2. **Data Cleaning:** Handled duplicate records, missing values, and data inconsistencies.
+3. **Data Preparation:** Combined subscription and usage information and prepared customer-month level data.
+4. **Exploratory Data Analysis:** Investigated churn patterns across subscription plans, acquisition channels, customer tenure, and workout frequency.
+5. **Dashboard Development:** Built an interactive Power BI dashboard with KPIs, charts, and slicers.
+6. **Business Recommendations:** Translated the analytical findings into actionable customer retention strategies.
 
 ## Key Findings
 
-- **Overall observed churn:** 42.10% of customers had churned.
-- **Subscription type:** Monthly subscribers had a 51.18% cumulative observed churn rate, compared with 26.38% for annual subscribers.
-- **Workout engagement:** Customers completing zero workouts had an 11.69% next-month churn rate, compared with 3.00% for highly active customers during tenure months 1–11.
-- **Annual renewal:** Annual subscribers had a 54.95% cancellation rate in tenure month 12.
-- **Acquisition channel:** Promotional-offer customers had the highest cumulative observed churn rate at 50.79%.
-- **Cancellation reasons:** Not using the service enough was the most frequently recorded cancellation reason.
+### 1. Overall Customer Churn
+
+- Total customers: **4,200**
+- Churned customers: **1,768**
+- Active customers: **2,432**
+- Overall cumulative churn rate: **42.10%**
+
+### 2. Subscription Plan
+
+Monthly subscribers showed a higher churn rate than annual subscribers:
+
+- Monthly plan churn rate: **51.18%**
+- Annual plan churn rate: **26.38%**
+
+This indicates a substantial difference in retention between the two subscription types.
+
+### 3. Workout Frequency and Churn
+
+Customers with lower workout frequency showed higher next-month churn rates.
+
+| Workout Category | Next-Month Churn Rate |
+|---|---:|
+| Zero | 11.69% |
+| Low | 9.18% |
+| Moderate | 5.40% |
+| High | 3.00% |
+
+Customers in the zero-workout category had approximately 3.9 times the next-month churn rate of customers in the high-workout category.
+
+This is an observed association and does not establish causation.
+
+### 4. Customer Tenure
+
+A notable cancellation spike was observed around subscription month 12.
+
+Among annual subscribers reaching month 12, the observed cancellation rate was **54.95%**.
+
+This suggests that the annual renewal period deserves particular attention.
+
+### 5. Cancellation Reasons
+
+The most frequently recorded cancellation reasons were:
+
+- Not using enough: **32.24%**
+- Too expensive: **18.21%**
+- Found an alternative: **9.90%**
+- Other: **9.16%**
+- Technical issues: **8.88%**
+
+Approximately 21.61% of cancellation records had no recorded reason, highlighting an opportunity to improve cancellation feedback collection.
 
 ## Business Recommendations
 
-1. Improve customer engagement through personalised workout reminders and activity-based challenges.
-2. Contact annual subscribers before their renewal dates to address cancellation risks.
-3. Improve onboarding and retention strategies for customers acquired through promotional offers.
-4. Investigate recurring technical issues and improve customer support resolution.
+Based on the analysis, the following actions could help improve customer retention:
+
+1. **Improve Early Customer Engagement:** Identify customers with low or no workout activity and introduce personalized engagement campaigns.
+2. **Focus on Annual Renewals:** Introduce renewal reminders and retention campaigns before the one-year subscription anniversary.
+3. **Investigate Pricing Concerns:** Review pricing-related cancellations and evaluate suitable retention offers.
+4. **Improve Customer Experience:** Investigate technical issues and address recurring problems affecting customer satisfaction.
+5. **Improve Cancellation Data Collection:** Encourage customers to provide cancellation feedback to reduce missing reason records.
+
+## Power BI Dashboard
+
+The interactive Power BI dashboard provides an overview of customer churn and retention patterns.
+
+It includes:
+
+- Total Customers
+- Churned Customers
+- Active Customers
+- Overall Churn Rate
+- Monthly Customer Cancellations Trend
+- Churn Distribution by Subscription Plan
+- Customer Churn by Acquisition Channel
+- Churn by Customer Tenure
+- Average Active Minutes by Churn Status
+- Customer Cancellation Reasons
+- Churn Risk by Workout Frequency
+
+Interactive slicers allow users to explore the data by subscription plan, age group, and primary device.
+
+## Limitations
+
+- Some cancellation records do not contain a recorded cancellation reason.
+- Usage coverage is incomplete for some customer-month periods, so missing activity records should not automatically be interpreted as zero activity.
+- The analysis identifies patterns and associations; it does not establish that a particular factor causes customer churn.
 
 ## Repository Structure
 
 ```text
-Customer-Churn-Analysis/
+peloton-customer-churn-analysis/
 │
 ├── data/
 │   ├── raw/
@@ -73,9 +153,6 @@ Customer-Churn-Analysis/
 ├── processed/
 │
 ├── notebook/
-│   ├── 01_data_loading_and_inspection.ipynb
-│   ├── 02_data_cleaning.ipynb
-│   └── 03_exploratory_data_analysis.ipynb
 │
 ├── chart_and_dashboard/
 │
@@ -87,6 +164,16 @@ Customer-Churn-Analysis/
 
 ## Conclusion
 
-This project demonstrates how Python-based data analysis can be used to investigate customer churn, identify engagement patterns, and generate actionable business recommendations.
+This project demonstrates an end-to-end customer churn analysis workflow, from data cleaning and exploratory analysis to interactive dashboard development and business recommendations.
+
+The analysis highlights the importance of customer engagement, subscription renewal periods, and cancellation feedback in understanding customer retention.
+
+The project helped develop practical skills in Python, data analysis, data visualization, and Power BI dashboard development.
+
+---
+
+**Project:** Peloton Customer Churn Analysis  
+**Domain:** Customer Analytics | Subscription Analytics | Business Intelligence  
+**Tools:** Python, Pandas, NumPy, Matplotlib, Seaborn, Power BI, Excel, Git & GitHub
 
 The findings are observational and identify associations rather than proving causation.
